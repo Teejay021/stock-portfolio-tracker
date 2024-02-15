@@ -64,6 +64,15 @@ public class TestStock {
     }
 
     @Test
+    void testUpdateCurrentPriceWithInvalidValues(){
+
+        stock1.updateCurrentPrice(-50.00);
+        assertEquals(721.33, stock1.getCurrentPrice());
+    }
+
+
+
+    @Test
     void testDecreaseQuantity(){
 
         stock1.decreaseQuantity(8);
@@ -79,21 +88,32 @@ public class TestStock {
     void testDecreaseQuantityWithNegativeValue(){
 
         stock1.decreaseQuantity(-8);
+
         assertEquals(10,stock1.getQuantity());
 
     }
 
     @Test
     void testToString(){
-
-        String result = "Stock Information:"
+        // a stock with values for purchase price and quantity
+        String result1 = "Stock Information:"
                 + "\n\tSymbol:NVDA"
                 + "\n\tCurrent Price: $721.33"
                 + "\n\tPurchase Price: $703.18"
                 + "\n\tQuantity: 10"
                 + "\n\tTotal Value: $7213.30"
                 + "\n\tGain/Loss: $181.50";
-        assertEquals(result,stock1.toString());
+        assertEquals(result1,stock1.toString());
+
+        // A stock with only values for symbol and current price
+
+        String result2 = "Stock Information:"
+                + "\n\tSymbol:META"
+                + "\n\tCurrent Price: $468.11"
+                + "\n\tPurchase Price: $0.00"
+                + "\n\tQuantity: 0"
+                + "\n\tTotal Value: $0.00";
+        assertEquals(result2,stock2.toString());
     }
 
     //handling negative values for stock price (edge cases)

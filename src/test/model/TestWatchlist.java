@@ -28,6 +28,7 @@ class WatchlistTest {
     void testAddStock(){
 
         myWatchlist.addStock(meta);
+        assertEquals(meta,myWatchlist.getStock("meta"));
         assertEquals(1, myWatchlist.getNumberOfStocks());
     }
 

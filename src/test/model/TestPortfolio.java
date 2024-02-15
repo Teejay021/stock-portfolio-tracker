@@ -21,7 +21,7 @@ public class TestPortfolio {
         return Math.round(value * 100.0) / 100.0;
     }
 
-    // how to properly check whether the portfolio is just empty
+
     @Test
     void testPortfolio(){
 
