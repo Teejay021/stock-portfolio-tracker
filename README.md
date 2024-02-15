@@ -15,7 +15,7 @@ As a statistics student with an interest in *finance*, this project represents a
 Developing this application allows me to apply my programming skills and also deepens my understanding of financial markets.
 
 
-*User Stories* List:
+*User Stories*:
 - **Portfolio Management**: As a user, I want to *add* a stock to my portfolio by specifying its symbol, purchase price, and the number of shares.
 - **Watchlist Feature**: As a user, I want to *add stocks to a watchlist* to monitor potential investments.
 - **Performance Tracking**: As a user, I want to *view* the *current value* and *performance* of my stocks.
