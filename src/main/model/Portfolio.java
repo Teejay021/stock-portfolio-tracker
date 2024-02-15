@@ -110,6 +110,11 @@ public class Portfolio {
         return  portfolio.get(symbol);
     }
 
+    public int getNumberOfStocks() {
+
+        return portfolio.size();
+    }
+
 
     //EFFECTS: returns a stocks' symbol, current price, purchase price, quantity and gain/loss
     // if the provided symbol is not within the portfolio, it returns stock not found!

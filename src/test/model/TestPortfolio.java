@@ -17,6 +17,10 @@ public class TestPortfolio {
         stock1 = new Stock("AMD",175.22,152.18,5);
     }
 
+    double round(double value) {
+        return Math.round(value * 100.0) / 100.0;
+    }
+
     // how to properly check whether the portfolio is just empty
     @Test
     void testPortfolio(){
@@ -60,6 +64,28 @@ public class TestPortfolio {
     }
 
     @Test
+    void testRemoveStockNotInPortfolio() {
+
+        int initialSize = myPortfolio.getNumberOfStocks();
+        myPortfolio.removeStock("GOOG", 1);
+
+        assertEquals(initialSize, myPortfolio.getNumberOfStocks());
+    }
+
+    @Test
+    void testRemoveStockInvalidQuantity() {
+
+        Stock stock = new Stock("AAPL", 150.00, 145.00, 10);
+        myPortfolio.addStock(stock);
+        myPortfolio.removeStock("AAPL", -5);
+        myPortfolio.removeStock("AAPL", 15);
+
+        assertEquals(10, stock.getQuantity());
+    }
+
+
+
+    @Test
     void testUpdateStockPrice(){
 
         myPortfolio.addStock(stock1);
@@ -70,10 +96,19 @@ public class TestPortfolio {
     }
 
     @Test
+    void testUpdateStockPriceNotInPortfolio() {
+
+        myPortfolio.updateStockPrice("JPM", 2000.00);
+
+        assertNull(myPortfolio.getStock("JPM"));
+    }
+
+
+    @Test
     void testCalculateTotalValueSingleStock() {
 
         myPortfolio.addStock(stock1);
-        double expectedValue = 175.22 * 10;
+        double expectedValue = 175.22 * 5;
 
         assertEquals(expectedValue, myPortfolio.calculateTotalValue());
     }
@@ -83,11 +118,9 @@ public class TestPortfolio {
         Stock stock2 = new Stock("MSFT", 250.00, 240.00, 4);
         myPortfolio.addStock(stock1);
         myPortfolio.addStock(stock2);
-        double expectedValue = (175.22 * 10) + (250.00 * 4);
+        double expectedValue = (175.22 * 5) + (250.00 * 4);
         assertEquals(expectedValue, myPortfolio.calculateTotalValue());
     }
-
-
 
 
 
@@ -97,7 +130,7 @@ public class TestPortfolio {
         Stock stock2 = new Stock("AAPL", 188.85, 167.34, 7);
         myPortfolio.addStock(stock1);
         myPortfolio.addStock(stock2);
-        double expectedGainLoss = ((175.22 - 152.18) * 5) + ((188.85 - 167.34) * 7);
+        double expectedGainLoss = round(((175.22 - 152.18) * 5) + ((188.85 - 167.34) * 7));
 
         assertEquals(expectedGainLoss, myPortfolio.calculatePortfolioGainLoss());
     }
@@ -119,5 +152,14 @@ public class TestPortfolio {
         String summary = myPortfolio.getStockSummary("AMD");
         assertTrue(summary.contains("AMD") && summary.contains("175.22"));
     }
+
+    @Test
+    void testGetStockSummaryNonExistent() {
+
+        String expectedMessage = "Stock not found in the portfolio.";
+
+        assertEquals(expectedMessage, myPortfolio.getStockSummary("JPM"));
+    }
+
 
 }
