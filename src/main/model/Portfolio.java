@@ -24,7 +24,7 @@ public class Portfolio {
     //EFFECTS: removes the provided numbers of stock from portfolio
     public void removeStock(String symbol, int quantity) {
 
-        if (!portfolio.containsKey(symbol)) {
+        if (!portfolio.containsKey(symbol.toUpperCase())) {
             System.out.println("Stock not found in the portfolio.");
             return;
         }
