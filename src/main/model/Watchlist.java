@@ -4,13 +4,19 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
+/**
+ * This class represents user's stock watchlist, which is a collection of stocks with only
+ * two parameters which are symbol and current price. It contains operations such as adding,
+ * removing stocks, updating stocks current price, and sorting the watchlist alphabetically.
+ *
+ */
+
 public class Watchlist {
 
-    //Arrange the watchlist in values gained/loss and alphabetically
 
     Map<String,Stock> myWatchlist;
 
-    //EFFECTS: instantiates this
+    //EFFECTS: instantiates watchlist map
     public Watchlist() {
         myWatchlist = new HashMap<>();
     }
@@ -28,7 +34,7 @@ public class Watchlist {
         }
     }
 
-    //EFFECTS: returns a map with watchlist organized alphabetically
+    //EFFECTS: returns a new map with watchlist content organized alphabetically
     public Map<String,Stock> sortAlphabetically() {
 
         return new TreeMap<>(myWatchlist);

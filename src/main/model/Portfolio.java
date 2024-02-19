@@ -2,13 +2,19 @@ package model;
 
 import java.util.HashMap;
 
-//only stocks with four values provided should be added to this so if quantity = 0 CAN'T add it
+/**
+ * This class represent user's stock portfolio.
+ * It stores a collection of stocks chosen by user.
+ *  It contains operations such as adding, removing , updating stock prices,
+ *  calculating the total value and gains/losses of the portfolio.
+ */
+
 
 public class Portfolio {
 
     private HashMap<String, Stock> portfolio;
 
-    //EFFECTS: initiates the portfolio
+    //EFFECTS: initiates the portfolio hash map
     public Portfolio() {
         this.portfolio = new HashMap<>();
     }
@@ -99,12 +105,13 @@ public class Portfolio {
         return sb.toString();
     }
 
-    //EFFECTS: rounds the calculations to two decimal places
+    //EFFECTS: rounds the provided calculations to two decimal places
     private double round(double value) {
         return Math.round(value * 100.0) / 100.0;
     }
 
     // REQUIRES: the provided symbol of the stock is in the portfolio
+    //EFFECTS: returns the stock that corresponds to the passed symbol
     public Stock getStock(String symbol) {
 
         return  portfolio.get(symbol);

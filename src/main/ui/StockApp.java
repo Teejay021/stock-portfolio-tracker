@@ -7,6 +7,13 @@ import model.Stock;
 import java.util.Scanner;
 import java.util.Map;
 
+/**
+ * This class manages the ui for the Stock Portfolio Management System.
+ * Allows user to interact with their own portfolio, watchlist by
+ * going through a series of questions that require them to take action
+ *  such as adding, removing and viewing their portfolio/watchlist.
+ */
+
 public class StockApp {
 
 
@@ -47,6 +54,10 @@ public class StockApp {
         }
     }
 
+
+    // provides the Portfolio interface to user so the user can manage their portfolio
+    // by adding, removing, updating stock price, calculating total value, calculating total
+    // gain/loss and viewing their portfolio.
     @SuppressWarnings({"checkstyle:MethodLength", "checkstyle:SuppressWarnings"})
     private static void managePortfolio() {
 
@@ -99,6 +110,9 @@ public class StockApp {
         }
     }
 
+
+    // provides the watchlist interface to user so the user can manage the watchlist
+    // by adding, removing, viewing, and organizing the watchlist alphabetically.
     @SuppressWarnings({"checkstyle:MethodLength", "checkstyle:SuppressWarnings"})
     private static void manageWatchlist() {
 

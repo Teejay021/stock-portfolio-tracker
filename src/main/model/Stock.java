@@ -1,5 +1,10 @@
 package model;
 
+/**
+ * This class represents a single stock in the stock market, containing details such as
+ * the stock symbol, current price, purchase price, and quantity owned. It also has methods
+ *  to update prices, calculate the total values of the stock and the gain / loss of the stock.
+ */
 public class Stock {
 
     private String symbol;
@@ -26,7 +31,7 @@ public class Stock {
     }
 
     //MODIFIES: this
-    //EFFECTS:
+    //EFFECTS: updates the current price of the stock
     public void updateCurrentPrice(double newPrice) {
 
         if (newPrice > 0) {
@@ -61,7 +66,7 @@ public class Stock {
         return round((currentPrice - purchasePrice) * quantity);
     }
 
-    //EFFECTS: rounds the calculations to two decimal places
+    //EFFECTS: rounds the provided calculations to two decimal places
     private double round(double value) {
         return Math.round(value * 100.0) / 100.0;
     }
