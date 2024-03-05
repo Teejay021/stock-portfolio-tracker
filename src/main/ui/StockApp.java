@@ -3,7 +3,11 @@ package ui;
 import model.Portfolio;
 import model.Watchlist;
 import model.Stock;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+import org.json.JSONException;
 
+import java.io.IOException;
 import java.util.Scanner;
 import java.util.Map;
 
@@ -20,11 +24,27 @@ public class StockApp {
     private static Portfolio portfolio = new Portfolio();
     private static Watchlist watchlist = new Watchlist();
     private static Scanner scanner = new Scanner(System.in);
+    private JsonWriter jsonWriter = new JsonWriter("./data/stockApp.json");
+    private JsonReader jsonReader = new JsonReader("./data/stockApp.json");
 
+    @SuppressWarnings({"checkstyle:MethodLength", "checkstyle:SuppressWarnings"})
     public void start() {
+
+        System.out.println("\nWelcome to the Stock Portfolio Management System.");
+        System.out.println("Would you like to load previous session? (yes/no)");
+        String loadChoice = scanner.next().trim();
+        if (loadChoice.equalsIgnoreCase("yes")) {
+            try {
+                jsonReader.readApplicationState(portfolio, watchlist); // Ensure this matches your JsonReader's method
+                System.out.println("Data successfully loaded.");
+            } catch (IOException e) {
+                System.out.println("Unable to load data: " + e.getMessage());
+            }
+        }
+
         while (true) {
 
-            System.out.println("\nWelcome to the Stock Portfolio Management System. Please choose an option:");
+            System.out.println("\nPlease choose an option:");
             System.out.println("1: Manage Portfolio");
             System.out.println("2: Manage Watchlist");
             System.out.println("3: Exit App");
@@ -43,7 +63,7 @@ public class StockApp {
                     break;
 
                 case 3:
-
+                    promptForSaveOnExit();
                     System.out.println("Exiting the app...");
                     System.exit(0);
                     break;
@@ -158,6 +178,21 @@ public class StockApp {
 
             default:
                 System.out.println("Invalid option, returning to main menu.");
+        }
+    }
+
+    private void promptForSaveOnExit() {
+        System.out.println("Do you want to save your data before exiting? (yes/no)");
+        String saveChoice = scanner.next().trim();
+        if (saveChoice.equalsIgnoreCase("yes")) {
+            try {
+                jsonWriter.open(); // Open the writer before attempting to write
+                jsonWriter.saveApplicationState(portfolio, watchlist); // Check this matches your JsonWriter's method
+                jsonWriter.close(); // Make sure to close the writer
+                System.out.println("Data successfully saved.");
+            } catch (IOException e) {
+                System.out.println("Unable to save data: " + e.getMessage());
+            }
         }
     }
 

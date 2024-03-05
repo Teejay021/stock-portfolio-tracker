@@ -1,6 +1,11 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.Map;
 
 /**
  * This class represent user's stock portfolio.
@@ -35,7 +40,7 @@ public class Portfolio {
             return;
         }
 
-        Stock selectedStock = portfolio.get(symbol);
+        Stock selectedStock = portfolio.get(symbol.toUpperCase());
 
         if (quantity <= 0 || quantity > selectedStock.getQuantity()) {
             System.out.println("Invalid quantity for removal.");
@@ -110,6 +115,12 @@ public class Portfolio {
         return Math.round(value * 100.0) / 100.0;
     }
 
+    //EFFECTS: clears all the stocks in the portfolio
+    public void clear() {
+
+        portfolio.clear();
+    }
+
     // REQUIRES: the provided symbol of the stock is in the portfolio
     //EFFECTS: returns the stock that corresponds to the passed symbol
     public Stock getStock(String symbol) {
@@ -120,6 +131,29 @@ public class Portfolio {
     public int getNumberOfStocks() {
 
         return portfolio.size();
+    }
+
+    public Map<String, Stock> getStocks() {
+        return Collections.unmodifiableMap(portfolio);
+    }
+
+
+    // EFFECTS: returns this as JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+
+        for (Stock s : portfolio.values()) {  // Assuming your Stock class has the necessary getters
+            JSONObject jsonStock = new JSONObject();
+            jsonStock.put("symbol", s.getSymbol());
+            jsonStock.put("currentPrice", s.getCurrentPrice());
+            jsonStock.put("purchasePrice", s.getPurchasePrice());
+            jsonStock.put("quantity", s.getQuantity());
+            jsonArray.put(jsonStock);  // Add the stock JSON object to the array
+        }
+
+        json.put("stocks", jsonArray);  // Add the array to the main JSON object
+        return json;  // Return the complete JSON object
     }
 
 

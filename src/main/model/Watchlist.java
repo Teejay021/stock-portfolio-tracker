@@ -1,5 +1,9 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
@@ -54,9 +58,36 @@ public class Watchlist {
 
     }
 
+    // EFFECTS: returns this as JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+
+        for (Stock s : myWatchlist.values()) {  // Loop through stocks and convert each to a JSON object
+            JSONObject jsonStock = new JSONObject();
+            jsonStock.put("symbol", s.getSymbol());
+            jsonStock.put("currentPrice", s.getCurrentPrice());
+            // Watchlist might not need purchasePrice and quantity, adjust as per your Watchlist attributes
+            jsonArray.put(jsonStock);  // Add to the JSON array
+        }
+
+        json.put("stocks", jsonArray);  // Add the array to the main JSON object
+        return json;  // Return the complete object
+    }
+
+    //EFFECTS: clears all the stocks in the watchlist
+    public void clear() {
+
+        myWatchlist.clear();
+    }
+
     public int getNumberOfStocks() {
 
         return myWatchlist.size();
+    }
+
+    public Map<String, Stock> getStocks() {
+        return Collections.unmodifiableMap(myWatchlist);
     }
 
     public Stock getStock(String symbol) {

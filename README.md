@@ -22,5 +22,6 @@ Developing this application allows me to apply my programming skills and also de
 - **Flexible Portfolio**: As a user, I want to *remove* stocks from my portfolio or watchlist.
 - **Financial Overview**: As a user, I want to see the *overall value* of my portfolio.
 - **Market Updates**: As a user, I want to *manually update* stock prices.
-- **Data Continuity**: As a user, I want to *save* my data for future access.
+- **Data Continuity**: As a user, when I want to quit the application, I want to be reminded to *save* my watchlist/portfolio for future access.
+- **Retrieve Data**: As a user, I want to be given the option to *load* my watchlist/portfolio form file when I start the application.
  
