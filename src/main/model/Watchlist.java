@@ -63,11 +63,11 @@ public class Watchlist {
         JSONObject json = new JSONObject();
         JSONArray jsonArray = new JSONArray();
 
-        for (Stock s : myWatchlist.values()) {  // Loop through stocks and convert each to a JSON object
+        for (Stock s : myWatchlist.values()) {  // Looping through stocks and convert each to a JSON object
             JSONObject jsonStock = new JSONObject();
             jsonStock.put("symbol", s.getSymbol());
             jsonStock.put("currentPrice", s.getCurrentPrice());
-            // Watchlist might not need purchasePrice and quantity, adjust as per your Watchlist attributes
+            // Watchlist does not need purchasePrice and quantity, need to be adjusted after phase 2
             jsonArray.put(jsonStock);  // Add to the JSON array
         }
 

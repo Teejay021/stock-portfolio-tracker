@@ -11,7 +11,9 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-// Represents a reader that reads portfolio & watchlist from JSON data stored in file
+/**
+ * Represents a reader that reads portfolio & watchlist from JSON data stored in file
+ */
 public class JsonReader {
     private String source;
 
