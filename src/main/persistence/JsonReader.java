@@ -36,8 +36,6 @@ public class JsonReader {
             return new String(fis.readAllBytes());
         } catch (FileNotFoundException e) {
             throw new FileNotFoundException("Unable to find " + source);
-        } catch (IOException e) {
-            throw new IOException("Unable to read " + source, e);
         }
     }
 

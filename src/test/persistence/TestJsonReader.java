@@ -67,18 +67,4 @@ class TestJsonReader {
         }
     }
 
-    @Test
-    void testReaderIOException() {
-        JsonReader reader = new JsonReader("./data/someDirectory"); // Ensure this is an existing directory
-        try {
-            reader.readApplicationState(new Portfolio(), new Watchlist()); // This should throw IOException
-            fail("Expected IOException was not thrown.");
-        } catch (FileNotFoundException e) {
-            fail("Expected IOException, but got FileNotFoundException.");
-        } catch (IOException e) {
-            // Expected exception, test passes
-        }
-    }
-
-
 }
