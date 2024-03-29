@@ -1,0 +1,12 @@
+{
+    "portfolio": {"stocks": [{
+        "symbol": "META",
+        "quantity": 10,
+        "currentPrice": 200,
+        "purchasePrice": 90
+    }]},
+    "watchlist": {"stocks": [{
+        "symbol": "AMD",
+        "currentPrice": 100
+    }]}
+}
