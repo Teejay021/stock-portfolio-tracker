@@ -95,13 +95,14 @@ public class Stock {
     // and gain/loss in a string and returns it.
     @Override
     public String toString() {
-
-        return "Stock Information:"
-                + "\n\tSymbol:" + symbol
-                + "\n\tCurrent Price: $" + String.format("%.2f", currentPrice)
-                + "\n\tPurchase Price: $" + String.format("%.2f", purchasePrice)
-                + "\n\tQuantity: " + quantity
-                + "\n\tTotal Value: $" + String.format("%.2f", calculateTotalValue())
-                + (quantity > 0 ? "\n\tGain/Loss: $" + String.format("%.2f", calculateGainLoss()) : "");
+        return "<html>Stock Information:<br>"
+                + "<b>Symbol:</b> " + symbol
+                + "<br><b>Current Price:</b> $" + String.format("%.2f", currentPrice)
+                + "<br><b>Purchase Price:</b> $" + String.format("%.2f", purchasePrice)
+                + "<br><b>Quantity:</b> " + quantity
+                + "<br><b>Total Value:</b> $" + String.format("%.2f", calculateTotalValue())
+                + (quantity > 0 ? "<br><b>Gain/Loss:</b> $" + String.format("%.2f", calculateGainLoss()) : "")
+                + "</html>";
     }
+
 }

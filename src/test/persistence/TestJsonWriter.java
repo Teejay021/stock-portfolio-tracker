@@ -68,4 +68,14 @@ class TestJsonWriter {
             fail("Exception should not have been thrown");
         }
     }
+
+    @Test
+    void testCloseWithoutOpening() {
+        JsonWriter writer = new JsonWriter("./data/unused.json");
+        try {
+            writer.close(); // Attempt to close without opening should not throw an exception
+        } catch (Exception e) {
+            fail("Closing writer without opening should not throw an exception");
+        }
+    }
 }

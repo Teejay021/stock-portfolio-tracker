@@ -24,4 +24,21 @@ Developing this application allows me to apply my programming skills and also de
 - **Market Updates**: As a user, I want to *manually update* stock prices.
 - **Data Continuity**: As a user, when I want to quit the application, I want to be reminded to *save* my watchlist/portfolio for future access.
 - **Retrieve Data**: As a user, I want to be given the option to *load* my watchlist/portfolio form file when I start the application.
+
+
+# Instructions for Grader
+
+- You can generate the first user story "adding multiple Stocks to a Portfolio" by clicking the "Add to Portfolio" button. A dialog will appear asking for the stock symbol, current price, purchase price, and quantity. Fill in the details and press OK to add the stock to the Portfolio list.
+
+- You can generate the second user story "adding multiple Stocks to a Watchlist" by clicking the "Add to Watchlist" button. A dialog will prompt for the stock symbol and current price. Fill in the details and press OK to add the stock to the Watchlist list.
+
+- You can generate the fourth user story "removing stocks from my "portfolio" or "watchlist" by clicking the "Remove from Portfolio" or "remove from Watchlist" button. A dialog will prompt for the stock symbol and the quantity if it's for Portfolio, for watchlist only stock symbol will be prompted"
+
+- You can locate my visual component, which is a background image, covering the entire window of the Stock Portfolio Management application. This background enhances the user interface's appearance and does not obstruct the view of any functional elements.
+
+- You can save the state of the application by clicking the "Save" button located at the bottom of the application window. This action saves the current state of both the Portfolio and the Watchlist to a file.
+
+- You can reload the state of the application by clicking the "Load" button also located at the bottom of the application window. This action will load the previously saved state of both the Portfolio and the Watchlist from the file.
+
+
  

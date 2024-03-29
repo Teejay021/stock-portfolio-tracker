@@ -186,9 +186,9 @@ public class StockApp {
         String saveChoice = scanner.next().trim();
         if (saveChoice.equalsIgnoreCase("yes")) {
             try {
-                jsonWriter.open(); // Open the writer before attempting to write
-                jsonWriter.saveApplicationState(portfolio, watchlist); // Check this matches your JsonWriter's method
-                jsonWriter.close(); // Make sure to close the writer
+                jsonWriter.open();
+                jsonWriter.saveApplicationState(portfolio, watchlist);
+                jsonWriter.close();
                 System.out.println("Data successfully saved.");
             } catch (IOException e) {
                 System.out.println("Unable to save data: " + e.getMessage());
