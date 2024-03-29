@@ -41,4 +41,5 @@ Developing this application allows me to apply my programming skills and also de
 - You can reload the state of the application by clicking the "Load" button also located at the bottom of the application window. This action will load the previously saved state of both the Portfolio and the Watchlist from the file.
 
 
- 
+*Bibliography*
+- Background image: https://dribbble.com/shots/1410960-WPAW-1-Underdark/attachments/205781
