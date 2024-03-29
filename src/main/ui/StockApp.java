@@ -27,6 +27,11 @@ public class StockApp {
     private JsonWriter jsonWriter = new JsonWriter("./data/stockApp.json");
     private JsonReader jsonReader = new JsonReader("./data/stockApp.json");
 
+    /**
+     * This method welcomes the user and asks them whether they want to load their data from previous session or not.
+     * It also provides the user with options to select between managing their portfolio, watchlist
+     * or quitting the application entirely.
+     */
     @SuppressWarnings({"checkstyle:MethodLength", "checkstyle:SuppressWarnings"})
     public void start() {
 
@@ -181,6 +186,10 @@ public class StockApp {
         }
     }
 
+    /**
+     * Provides the user with option to save their data before exiting the application.
+     * It saves the user data if the answer is yes.
+     */
     private void promptForSaveOnExit() {
         System.out.println("Do you want to save your data before exiting? (yes/no)");
         String saveChoice = scanner.next().trim();

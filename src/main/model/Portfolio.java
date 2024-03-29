@@ -143,7 +143,7 @@ public class Portfolio {
         JSONObject json = new JSONObject();
         JSONArray jsonArray = new JSONArray();
 
-        for (Stock s : portfolio.values()) {  // Assuming your Stock class has the necessary getters
+        for (Stock s : portfolio.values()) {
             JSONObject jsonStock = new JSONObject();
             jsonStock.put("symbol", s.getSymbol());
             jsonStock.put("currentPrice", s.getCurrentPrice());
@@ -153,7 +153,7 @@ public class Portfolio {
         }
 
         json.put("stocks", jsonArray);  // Add the array to the main JSON object
-        return json;  // Return the complete JSON object
+        return json;
     }
 
 

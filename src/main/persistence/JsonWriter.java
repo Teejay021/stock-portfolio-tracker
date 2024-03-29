@@ -7,7 +7,9 @@ import org.json.JSONObject;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 
-// Represents a writer that writes JSON representation of portfolio and watchlist to file
+/**
+ * Represents a writer that writes JSON representation of portfolio and watchlist to file
+ */
 public class JsonWriter {
     private static final int TAB = 4; // For pretty-printing JSON
     private PrintWriter writer;

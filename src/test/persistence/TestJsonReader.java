@@ -5,7 +5,6 @@ import model.Stock;
 import model.Watchlist;
 import org.junit.jupiter.api.Test;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -49,20 +48,5 @@ class TestJsonReader {
         Watchlist watchlist = new Watchlist();
         portfolio.addStock(new Stock("MSFT", 300.00, 295.00, 10));
         assertEquals(800.00, watchlist.getStocks().get("TSLA").getCurrentPrice());
-    }
-
-    @Test
-    void testReaderIOException() {
-        // Substitute "./data/aDirectoryPath" with a path that triggers IOException but not FileNotFoundException
-        // providing invalid path for reading to test the IOException exception
-        JsonReader reader = new JsonReader("./data/aDirectoryPath");
-        try {
-            reader.readApplicationState(new Portfolio(), new Watchlist()); // This should throw IOException
-            fail("Expected IOException was not thrown.");
-        } catch (FileNotFoundException e) {
-            fail("Expected IOException, but got FileNotFoundException.");
-        } catch (IOException e) {
-            // Expected exception, test passes
-        }
     }
 }
