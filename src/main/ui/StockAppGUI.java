@@ -31,6 +31,7 @@ public class StockAppGUI {
 
     /**
      * Constructs the StockAppGUI, initializes the portfolio and watchlist, and sets up the JSON reader and writer.
+     * EFFECTS: Creates a new StockAppGUI instance, initializes portfolio and watchlist, and sets up the JSON I/O.
      */
     public StockAppGUI() {
         portfolio = new Portfolio();
@@ -41,8 +42,9 @@ public class StockAppGUI {
     }
 
     /**
-     * Initializes the user interface, setting up the frame, panels, lists, and buttons.
-     * This method also configures the background image and the layout of the UI components.
+     * Initializes the user interface, setting up the frame, layered pane, and list panels.
+     * MODIFIES: this
+     * EFFECTS: Sets up the main JFrame, adds a layered pane with a background, and initializes list panels.
      */
     private void initializeUI() {
         frame = new JFrame("Stock Portfolio Management");
@@ -55,9 +57,9 @@ public class StockAppGUI {
     }
 
     /**
-     * Sets up the main layered pane of the UI, which includes adding the background image.
-     * This method configures the pane to support layered components, such as the background
-     * image, lists, buttons, and titles.
+     * Sets up the main layered pane of the UI, including the background image.
+     * MODIFIES: this
+     * EFFECTS: Configures the main layered pane and sets the background image for the UI.
      */
     private void setupLayeredPane() {
         JLayeredPane layeredPane = new JLayeredPane();
@@ -69,10 +71,9 @@ public class StockAppGUI {
     }
 
     /**
-     * Initializes the list panels for both the portfolio and the watchlist.
-     * This method sets up the list models and the JList components to display the
-     * portfolio and watchlist data. It also calls methods to further configure the
-     * scroll panes and title panel for these lists.
+     * Initializes the list panels for portfolio and watchlist.
+     * MODIFIES: this
+     * EFFECTS: Sets up the list models and JList components to display the portfolio and watchlist data.
      */
     private void setupListPanels() {
         portfolioListModel = new DefaultListModel<>();
@@ -84,7 +85,9 @@ public class StockAppGUI {
     }
 
     /**
-     *  Sets up the panel containing the lists for the portfolio and watchlist.
+     * Sets up the scroll panes for the portfolio and watchlist lists.
+     * MODIFIES: this
+     * EFFECTS: Adds scroll panes for both portfolio and watchlist lists to the UI.
      */
     private void setupScrollPanes() {
         JScrollPane portfolioScrollPane = new JScrollPane(portfolioList);
@@ -97,7 +100,9 @@ public class StockAppGUI {
     }
 
     /**
-     * Sets up the title panel that labels the portfolio and watchlist sections.
+     * Sets up the title panel with labels for the portfolio and watchlist sections.
+     * MODIFIES: this
+     * EFFECTS: Creates and adds a title panel with labels to the UI.
      */
     private void setupTitlePanel() {
         JPanel titlePanel = new JPanel(new GridLayout(1, 2));
@@ -108,8 +113,9 @@ public class StockAppGUI {
     }
 
     /**
-     * Sets up the bottom panel of the UI with buttons for adding and removing stocks from the
-     * portfolio and watchlist, and for saving and loading the application state.
+     * Sets up the bottom panel of the UI with action buttons.
+     * MODIFIES: this
+     * EFFECTS: Adds buttons for adding, removing, saving, and loading stocks to the bottom panel of the UI.
      */
     private void setupBottomPanel() {
         JButton addPortfolioButton = new JButton("Add to Portfolio");
@@ -142,9 +148,10 @@ public class StockAppGUI {
     }
 
     /**
-     * Handles adding a new stock to either the portfolio or the watchlist depending on user's selected choice.
-     *
-     * @param toPortfolio boolean indicating whether to add to the portfolio (true) or watchlist (false)
+     * Adds a stock to the portfolio or watchlist based on the user's choice.
+     * REQUIRES: User input for stock symbol, current price, and optionally purchase price and quantity.
+     * MODIFIES: this
+     * EFFECTS: Adds a new stock to either the portfolio or watchlist based on user input.
      */
     private void addStock(boolean toPortfolio) {
         String stockSymbol = JOptionPane.showInputDialog(frame, "Enter stock symbol:");
@@ -164,7 +171,10 @@ public class StockAppGUI {
     }
 
     /**
-     * Handles removing a stock from portfolio
+     * Removes a stock from the portfolio.
+     * REQUIRES: User input for stock symbol and quantity to remove.
+     * MODIFIES: this
+     * EFFECTS: Removes the specified quantity of the stock from the portfolio.
      */
     private void removeStockFromPortfolio() {
         String stockSymbol = JOptionPane.showInputDialog(frame, "Enter stock symbol to remove:");
@@ -189,7 +199,10 @@ public class StockAppGUI {
     }
 
     /**
-     * Handles removing a stock from portfolio
+     * Removes a stock from the watchlist.
+     * REQUIRES: User input for stock symbol.
+     * MODIFIES: this
+     * EFFECTS: Removes the specified stock from the watchlist.
      */
     private void removeStockFromWatchlist() {
         String stockSymbol = JOptionPane.showInputDialog(frame, "Enter stock symbol to remove:");
@@ -208,7 +221,9 @@ public class StockAppGUI {
 
 
     /**
-     * Saves the current portfolio and watchlist to a file.
+     * Saves the current state of the portfolio and watchlist to a file.
+     * MODIFIES: this, file at JSON_STORE
+     * EFFECTS: Writes the current state of the portfolio and watchlist to the JSON file.
      */
     private void saveData(ActionEvent e) {
         try {
@@ -223,7 +238,8 @@ public class StockAppGUI {
 
     /**
      * Loads the state of the portfolio and watchlist from a file.
-     * @param e the action event that triggered the load
+     * MODIFIES: this
+     * EFFECTS: Loads the state of the portfolio and watchlist from the JSON file, updating the UI to reflect this data.
      */
     private void loadData(ActionEvent e) {
         try {
@@ -238,7 +254,9 @@ public class StockAppGUI {
     }
 
     /**
-     * Updates the list models for the portfolio and watchlist based on their current state.
+     * Updates the models for the portfolio and watchlist JLists.
+     * MODIFIES: this
+     * EFFECTS: Clears the existing list models and repopulates them with the current contents of the portfolio and watchlist.
      */
     private void updateListModels() {
         portfolioListModel.clear();
@@ -249,7 +267,9 @@ public class StockAppGUI {
     }
 
     /**
-     * Parses a passed string to a double, returning -1 if the string is not a valid double.
+     * Parses a string to a double, handling invalid formats.
+     * REQUIRES: A string that can be parsed as a double.
+     * EFFECTS: Returns the parsed double value or -1 if the string is not a valid double.
      */
     private double parseDouble(String value) {
         try {
@@ -259,8 +279,11 @@ public class StockAppGUI {
         }
     }
 
+
     /**
-     * Parses a passed string to a double, returning -1 if the string is not a valid integer.
+     * Parses a string to an integer, handling invalid formats.
+     * REQUIRES: A string that can be parsed as an integer.
+     * EFFECTS: Returns the parsed integer value or -1 if the string is not a valid integer.
      */
     private int parseInt(String value) {
         try {
