@@ -256,7 +256,8 @@ public class StockAppGUI {
     /**
      * Updates the models for the portfolio and watchlist JLists.
      * MODIFIES: this
-     * EFFECTS: Clears the existing list models and repopulates them with the current contents of the portfolio and watchlist.
+     * EFFECTS: Clears the existing list models and repopulates them with the current contents of
+     * the portfolio and watchlist.
      */
     private void updateListModels() {
         portfolioListModel.clear();
