@@ -26,7 +26,7 @@ Developing this application allows me to apply my programming skills and also de
 - **Retrieve Data**: As a user, I want to be given the option to *load* my watchlist/portfolio form file when I start the application.
 
 
-# Instructions for Grader
+## **Instructions for Grader**
 
 - You can generate the first user story "adding multiple Stocks to a Portfolio" by clicking the "Add to Portfolio" button. A dialog will appear asking for the stock symbol, current price, purchase price, and quantity. Fill in the details and press OK to add the stock to the Portfolio list.
 
@@ -40,6 +40,14 @@ Developing this application allows me to apply my programming skills and also de
 
 - You can reload the state of the application by clicking the "Load" button also located at the bottom of the application window. This action will load the previously saved state of both the Portfolio and the Watchlist from the file.
 
+## **Improvements**
+
+Having reviewed the UML design of the project, I observed significant coupling between the classes Stock, Portfolio, and Watchlist. Such tight coupling implies that modifications in one class could lead to extensive changes across others, potentially increasing the risk of bugs.
+To mitigate this, refactoring towards a design that enhances cohesion while reducing coupling is essential. Introducing an abstract class or interface, such as FinancialInstrument, could encapsulate common attributes and behaviors of different financial entities. This change would allow Stock, Bond, ETF, and other potential financial instruments to inherit from this base class or implement this interface, fostering a more flexible and extensible system architecture.
+
+Additionally, both Portfolio and Watchlist classes could be refactored to operate on FinancialInstrument types rather than just Stock. This modification would not only simplify the management of different financial entities within these collections but also enhance the application's scalability and readiness for future extensions, like integrating other financial instruments or features.
+For example, creating a SortableCollection interface or abstract class could generalize the sorting functionality, which Portfolio and Watchlist could implement or extend. This would offload specific responsibilities like alphabetical or price-based sorting from Watchlist, making the system more cohesive.
+By adopting such a refactoring strategy, the application would be better structured to accommodate growth, facilitate the addition of new financial instrument types, and improve maintainability and robustness of the codebase.
 
 *Bibliography*
 - Background image: https://dribbble.com/shots/1410960-WPAW-1-Underdark/attachments/205781
