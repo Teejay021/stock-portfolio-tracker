@@ -32,6 +32,9 @@ public class Watchlist {
         if (!myWatchlist.containsKey(stock.getSymbol())) {
 
             myWatchlist.put(stock.getSymbol(), stock);
+            EventLog.getInstance().logEvent(new Event("Added "
+                    + stock.getSymbol() + " stock with current price of "
+                    + stock.getCurrentPrice() +  " to Watchlist"));
         } else {
 
             System.out.println("Stock already exists in the watchlist.");
@@ -54,6 +57,8 @@ public class Watchlist {
         } else {
 
             myWatchlist.remove(symbol.toUpperCase());
+            EventLog.getInstance().logEvent(new Event("removed "
+                     + symbol + " from Watchlist"));
         }
 
     }
@@ -93,9 +98,6 @@ public class Watchlist {
     public Stock getStock(String symbol) {
         return myWatchlist.get(symbol.toUpperCase());
     }
-
-
-
 
 
 

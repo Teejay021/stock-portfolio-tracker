@@ -1,8 +1,6 @@
 package persistence;
 
-import model.Portfolio;
-import model.Stock;
-import model.Watchlist;
+import model.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -25,6 +23,7 @@ public class JsonReader {
     // EFFECTS: reads portfolio and watchlist from file and returns them;
     // throws IOException if an error occurs reading data from file
     public void readApplicationState(Portfolio portfolio, Watchlist watchlist) throws IOException {
+        EventLog.getInstance().logEvent(new Event("Loading/reading the recent saved state of the application"));
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(new JSONTokener(jsonData));
 

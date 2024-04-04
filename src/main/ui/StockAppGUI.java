@@ -1,5 +1,7 @@
 package ui;
 
+import model.Event;
+import model.EventLog;
 import model.Portfolio;
 import model.Stock;
 import model.Watchlist;
@@ -9,7 +11,11 @@ import persistence.JsonWriter;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
+
+import static com.sun.java.accessibility.util.AWTEventMonitor.addWindowListener;
 
 /**
  * This class represents the graphical user interface for the Stock Portfolio Management application.
@@ -48,12 +54,35 @@ public class StockAppGUI {
      */
     private void initializeUI() {
         frame = new JFrame("Stock Portfolio Management");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                onExit();
+            }
+        });
         frame.setSize(1000, 600);
         setupLayeredPane();
         setupListPanels();
         setupBottomPanel();
         frame.setVisible(true);
+    }
+
+    private void onExit() {
+
+        printLog();
+
+        System.exit(0);
+    }
+
+    private void printLog() {
+
+        EventLog eventLog = EventLog.getInstance();
+
+        for (Event event: eventLog) {
+
+            System.out.println(event);
+        }
     }
 
     /**
@@ -143,6 +172,7 @@ public class StockAppGUI {
         bottomPanel.add(removeWatchlistButton);
         bottomPanel.add(saveButton);
         bottomPanel.add(loadButton);
+        //Positioning the panel
         bottomPanel.setBounds(0, 520, 1000, 80);
         frame.getContentPane().add(bottomPanel, Integer.valueOf(2));
     }

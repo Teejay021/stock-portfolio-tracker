@@ -29,6 +29,9 @@ public class Portfolio {
     public void addStock(Stock stock) {
 
         portfolio.put(stock.getSymbol(), stock);
+        EventLog.getInstance().logEvent(new Event("Added " + stock.getQuantity()
+                + " " + stock.getSymbol() + " stocks with current price " + stock.getCurrentPrice()
+                + " and purchase price of " + stock.getPurchasePrice() +  "to Portfolio"));
     }
 
     //MODIFIES: this
@@ -48,6 +51,8 @@ public class Portfolio {
         }
 
         selectedStock.decreaseQuantity(quantity);
+        EventLog.getInstance().logEvent(new Event("removed " + quantity
+                + " " + symbol + " from Portfolio"));
 
         if (selectedStock.getQuantity() == 0) {
             portfolio.remove(symbol);
@@ -65,7 +70,10 @@ public class Portfolio {
         } else {
 
             Stock selectedStock = portfolio.get(symbol);
+            double oldPrice = selectedStock.getCurrentPrice();
             selectedStock.updateCurrentPrice(newPrice);
+            EventLog.getInstance().logEvent(new Event("Updated " + selectedStock.getSymbol()
+                    + " current price from " + oldPrice + " to " + selectedStock.getCurrentPrice()));
         }
 
     }
