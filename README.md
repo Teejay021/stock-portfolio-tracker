@@ -26,7 +26,7 @@ Developing this application allows me to apply my programming skills and also de
 - **Retrieve Data**: As a user, I want to be given the option to *load* my watchlist/portfolio form file when I start the application.
 
 
-## **Phase 4 : Task 3*
+## **Instructions for Grader**
 
 - You can generate the first user story "adding multiple Stocks to a Portfolio" by clicking the "Add to Portfolio" button. A dialog will appear asking for the stock symbol, current price, purchase price, and quantity. Fill in the details and press OK to add the stock to the Portfolio list.
 
@@ -40,7 +40,7 @@ Developing this application allows me to apply my programming skills and also de
 
 - You can reload the state of the application by clicking the "Load" button also located at the bottom of the application window. This action will load the previously saved state of both the Portfolio and the Watchlist from the file.
 
-## **Improvements**
+## **Phase 4 : Task 3**
 
 Having reviewed the UML design of the project, I observed significant coupling between the classes Stock, Portfolio, and Watchlist. Such tight coupling implies that modifications in one class could lead to extensive changes across others, potentially increasing the risk of bugs.
 To mitigate this, refactoring towards a design that enhances cohesion while reducing coupling is essential. Introducing an abstract class or interface, such as FinancialInstrument, could encapsulate common attributes and behaviors of different financial entities. This change would allow Stock, Bond, ETF, and other potential financial instruments to inherit from this base class or implement this interface, fostering a more flexible and extensible system architecture.
