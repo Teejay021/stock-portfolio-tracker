@@ -49,5 +49,20 @@ Additionally, both Portfolio and Watchlist classes could be refactored to operat
 For example, creating a SortableCollection interface or abstract class could generalize the sorting functionality, which Portfolio and Watchlist could implement or extend. This would offload specific responsibilities like alphabetical or price-based sorting from Watchlist, making the system more cohesive.
 By adopting such a refactoring strategy, the application would be better structured to accommodate growth, facilitate the addition of new financial instrument types, and improve maintainability and robustness of the codebase.
 
+
+## Sample of Logged Events
+    Mon Apr 08 07:52:34 PDT 2024
+    Added 10 NVDA stocks with current price 100.0 and purchase price of 80.0 to Portfolio
+    Mon Apr 08 07:52:45 PDT 2024
+    Added AMD stock with current price of 200.0 to Watchlist
+    Mon Apr 08 07:53:04 PDT 2024
+    Added 8 META stocks with current price 300.0 and purchase price of 150.0 to Portfolio
+    Mon Apr 08 07:53:11 PDT 2024
+    removed 4 META stocks from Portfolio
+    Mon Apr 08 07:53:15 PDT 2024
+    removed AMD from Watchlist
+    Mon Apr 08 07:53:21 PDT 2024
+    removed 2 NVDA stocks from Portfolio
+
 *Bibliography*
 - Background image: https://dribbble.com/shots/1410960-WPAW-1-Underdark/attachments/205781
