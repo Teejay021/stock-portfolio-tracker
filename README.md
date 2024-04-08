@@ -26,7 +26,7 @@ Developing this application allows me to apply my programming skills and also de
 - **Retrieve Data**: As a user, I want to be given the option to *load* my watchlist/portfolio form file when I start the application.
 
 
-## **Instructions for Grader**
+## **Phase 4 : Task 3*
 
 - You can generate the first user story "adding multiple Stocks to a Portfolio" by clicking the "Add to Portfolio" button. A dialog will appear asking for the stock symbol, current price, purchase price, and quantity. Fill in the details and press OK to add the stock to the Portfolio list.
 
